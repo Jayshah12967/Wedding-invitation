@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Anamika &amp; Meet — Wedding Invitation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-indigo: #1b1736;
+      --bg-royal: #2d2556;
+      --gold: #e6c27a;
+      --gold-light: #f6e2b3;
+      --cream: #f9f3e6;
+      --warm-glow: #d97b29;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background: radial-gradient(circle at top, var(--bg-royal), var(--bg-indigo) 65%);
+      color: var(--cream);
+      text-align: center;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .script { font-family: 'Great Vibes', cursive; color: var(--gold-light); font-weight: 400; }
+    section { padding: 56px 20px; max-width: 480px; margin: 0 auto; position: relative; }
+
+    /* HERO: TAP TO LIGHT THE LAMP */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(180deg, #1b2448 0%, #0d1226 100%);
+      transition: background 1.4s ease;
+      cursor: pointer;
+    }
+    #hero.lit {
+      background: radial-gradient(circle at 50% 62%, #ff9d3b 0%, #8f3b14 40%, #241428 90%);
+    }
+
+    .arch-frame {
+      width: 290px;
+      height: 400px;
+      border: 2px solid rgba(230, 194, 122, 0.55);
+      border-radius: 150px 150px 14px 14px;
+      background: rgba(10, 14, 30, 0.65);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 44px 20px 28px;
+      position: relative;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+      transition: box-shadow 1.4s ease, border-color 1.4s ease;
+    }
+    #hero.lit .arch-frame {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 55px rgba(255, 165, 60, 0.55);
+    }
+
+    .invite-reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 1.2s ease 0.4s, transform 1.2s ease 0.4s;
+    }
+    #hero.lit .invite-reveal { opacity: 1; transform: translateY(0); }
+
+    .diya-wrap { position: relative; width: 70px; height: 60px; margin-top: auto; }
+    .flame {
+      width: 18px; height: 34px;
+      background: radial-gradient(circle at 50% 70%, #fff8c4 10%, #ffb703 55%, #fb5607 95%);
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      margin: 0 auto 2px;
+      opacity: 0;
+      transform: scale(0.3);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      box-shadow: 0 0 25px #ff9e00, 0 0 50px #ff5400;
+      animation: flicker 0.18s infinite alternate;
+    }
+    #hero.lit .flame { opacity: 1; transform: scale(1); }
+    @keyframes flicker {
+      from { transform: scale(1) rotate(-2deg); }
+      to { transform: scale(1.06) rotate(2deg); }
+    }
+    .diya-base {
+      width: 64px; height: 22px;
+      background: linear-gradient(180deg, #e0c097, #7f5539);
+      border-radius: 8px 8px 32px 32px;
+      margin: 0 auto;
+    }
+    .tap-hint {
+      margin-top: 18px;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      color: var(--gold-light);
+      opacity: 0.9;
+    }
+    #hero.lit .tap-hint { opacity: 0.7; }
+
+    /* DIVIDERS & HEADINGS */
+    .section-title { font-size: 2.5rem; margin-bottom: 10px; }
+    .subtitle { font-size: 1rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; }
+    .divider { width: 140px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 24px auto; }
+
+    /* VARMALA ANIMATION SHOWCASE */
+    .varmala-card {
+      border-radius: 160px 160px 16px 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--gold);
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      margin-top: 16px;
+    }
+    .varmala-card video {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+    .varmala-caption {
+      padding: 14px 16px;
+      font-size: 1rem;
+      color: var(--gold-light);
+    }
+
+    /* SCRATCH CARDS */
+    .scratch-row { display: flex; justify-content: center; gap: 12px; margin: 22px 0; }
+    .scratch-box {
+      position: relative;
+      width: 98px; height: 112px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid var(--gold);
+      background: #3a2d6b;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .scratch-value { font-size: 1.55rem; font-weight: 600; color: var(--gold-light); }
+    .scratch-label { font-size: 0.75rem; letter-spacing: 1.5px; margin-top: 4px; color: var(--cream); }
+    .scratch-canvas {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      touch-action: none; cursor: crosshair;
+    }
+
+    .btn-gold {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 12px 28px;
+      border: 1.5px solid var(--gold);
+      border-radius: 30px;
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      background: rgba(230, 194, 122, 0.1);
+    }
+
+    /* TIMELINE */
+    .timeline { text-align: left; border-left: 1px solid rgba(230, 194, 122, 0.5); padding-left: 22px; margin-top: 28px; }
+    .milestone { margin-bottom: 24px; position: relative; }
+    .milestone::before {
+      content: "◆";
+      position: absolute;
+      left: -29px; top: 0;
+      color: var(--gold);
+      font-size: 0.85rem;
+    }
+    .milestone h4 { font-family: 'Great Vibes', cursive; font-size: 1.6rem; color: var(--gold-light); font-weight: 400; }
+
+    /* PHOTO CAROUSEL */
+    .carousel {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 10px 4px 18px;
+    }
+    .photo-card {
+      min-width: 220px;
+      scroll-snap-align: center;
+      border-radius: 120px 120px 12px 12px;
+      overflow: hidden;
+      border: 1.5px solid rgba(230, 194, 122, 0.6);
+      background: #231b46;
+    }
+    .photo-card img { width: 100%; height: 260px; object-fit: cover; display: block; }
+    .photo-card p { padding: 10px; font-style: italic; font-size: 0.95rem; }
+
+    /* COUNTDOWN */
+    .countdown { display: flex; justify-content: center; gap: 16px; margin: 20px 0; }
+    .cd-item { min-width: 64px; }
+    .cd-num { font-size: 2.1rem; font-weight: 600; color: var(--gold-light); }
+    .cd-label { font-size: 0.8rem; letter-spacing: 1px; color: var(--cream); opacity: 0.85; }
+
+    /* DRESS CODE CARDS */
+    .event-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(230, 194, 122, 0.35);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 12px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+    }
+    .swatches { display: flex; gap: 6px; }
+    .swatch { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.6); }
+
+    /* MONOGRAM & WHATSAPP RSVP */
+    .monogram {
+      width: 96px; height: 96px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      display: flex; justify-content: center; align-items: center;
+      margin: 24px auto;
+      font-size: 2rem; color: var(--gold-light);
+    }
+    .btn-whatsapp {
+      display: inline-block;
+      background: #c9893d;
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. TAP TO LIGHT THE LAMP -->
+  <section id="hero" onclick="lightLamp()">
+    <p class="script" style="font-size:1.7rem; margin-bottom:4px;">You're invited</p>
+    <p class="subtitle" style="margin-bottom:20px; font-size:0.85rem;">To the Wedding Celebration</p>
+
+    <div class="arch-frame">
+      <div class="invite-reveal">
+        <p style="font-size:0.9rem; letter-spacing:1px;">Welcome to the wedding of</p>
+        <h1 class="script" style="font-size:2.4rem; margin:8px 0;">Anamika &amp; Meet</h1>
+        <p style="font-size:0.95rem; letter-spacing:1.5px; margin-top:6px;">29 JANUARY 2027</p>
+        <p style="font-size:0.9rem; letter-spacing:1.5px; color:var(--gold); margin-top:4px;">1:15 PM</p>
+      </div>
+
+      <div class="diya-wrap">
+        <div class="flame"></div>
+        <div class="diya-base"></div>
+      </div>
+    </div>
+
+    <p class="tap-hint" id="tapHint">Tap to light the lamp</p>
+  </section>
+
+  <!-- 2. VARMALA ANIMATION -->
+  <section id="varmala">
+    <h2 class="script section-title">The Varmala</h2>
+    <p class="subtitle" style="font-size:0.85rem;">Anamika &amp; Meet</p>
+    <div class="varmala-card">
+      <!-- Upload your downloaded varmala video as varmala.mp4 in the same GitHub repository -->
+      <video src="varmala.mp4" autoplay loop muted playsinline controls></video>
+      <div class="varmala-caption">Exchanging garlands &amp; blessings</div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- 3. SCRATCH TO REVEAL DATE -->
+  <section id="date">
+    <h2 class="script section-title">The Date</h2>
+    <p style="font-size:0.95rem; color:var(--gold-light);">✦ Scratch to reveal the date ✦</p>
+
+    <div class="scratch-row">
+      <div class="scratch-box">
+        <span class="scratch-value">29</span>
+        <span class="scratch-label">DAY</span>
+        <canvas class="scratch-canvas"></canvas>
+      </div>
+      <div class="scratch-box">
+        <span class="scratch-value">January</span>
+        <span class="scratch-label">MONTH</span>
+        <canvas class="scratch-canvas"></canvas>
+      </div>
+      <div class="scratch-box">
+        <span class="scratch-value">2027</span>
+        <span class="scratch-label">YEAR</span>
+        <canvas class="scratch-canvas"></canvas>
+      </div>
+    </div>
+
+    <p style="font-size:1.15rem; margin-top:10px;">Friday, at 1:15 PM</p>
+    <p style="font-size:0.95rem; opacity:0.85;">A celebration of love and togetherness</p>
+    <a class="btn-gold" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Anamika+%26+Meet+Mehta+Wedding&dates=20270129T074500Z/20270129T124500Z&location=https://maps.app.goo.gl/ZMJfR7jcKHGvEgwk8?g_st=ac" target="_blank" rel="noopener">Add to Calendar</a>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- 4. OUR STORY -->
+  <section id="story">
+    <h2 class="script section-title">Our Story</h2>
+    <p style="font-size:1.05rem; line-height:1.6;">
+      Together with our families, we joyfully invite you to celebrate the beginning of our forever.
+    </p>
+
+    <div class="timeline">
+      <div class="milestone">
+        <h4>First Meeting</h4>
+        <p>Two paths crossed and turned into one beautiful journey.</p>
+      </div>
+      <div class="milestone">
+        <h4>Growing Together</h4>
+        <p>Countless conversations, laughter, and shared dreams.</p>
+      </div>
+      <div class="milestone">
+        <h4>The Wedding</h4>
+        <p>29th January 2027 at 1:15 PM.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PHOTO CAROUSEL -->
+  <section id="photos">
+    <h2 class="script section-title">Us, so far</h2>
+    <div class="carousel">
+      <div class="photo-card">
+        <img src="https://picsum.photos/300/380?random=1" alt="Couple photo 1" />
+        <p>Our favorite moment</p>
+      </div>
+      <div class="photo-card">
+        <img src="https://picsum.photos/300/380?random=2" alt="Couple photo 2" />
+        <p>A special evening</p>
+      </div>
+      <div class="photo-card">
+        <img src="https://picsum.photos/300/380?random=3" alt="Couple photo 3" />
+        <p>Together forever</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- 6. COUNTDOWN & LOCATION -->
+  <section id="countdown-section">
+    <h2 class="script section-title">The celebration begins</h2>
+    <div class="countdown" id="countdown">
+      <div class="cd-item"><div class="cd-num" id="days">00</div><div class="cd-label">Days</div></div>
+      <div class="cd-item"><div class="cd-num" id="hours">00</div><div class="cd-label">Hours</div></div>
+      <div class="cd-item"><div class="cd-num" id="mins">00</div><div class="cd-label">Minutes</div></div>
+      <div class="cd-item"><div class="cd-num" id="secs">00</div><div class="cd-label">Seconds</div></div>
+    </div>
+
+    <div class="divider"></div>
+    <h2 class="script section-title">Venue</h2>
+    <p style="font-size:1.1rem; margin-bottom:10px;">Friday, 29 January 2027 &bull; 1:15 PM</p>
+    <a class="btn-gold" href="https://maps.app.goo.gl/ZMJfR7jcKHGvEgwk8?g_st=ac" target="_blank" rel="noopener">Open Venue in Google Maps</a>
+  </section>
+
+  <!-- 7. DRESS CODE -->
+  <section id="events">
+    <h2 class="script section-title">Dress Code</h2>
+    <div class="event-card">
+      <div><strong>Wedding</strong><br><small>Traditional Indian attire</small></div>
+      <div class="swatches">
+        <span class="swatch" style="background:#e63946;"></span>
+        <span class="swatch" style="background:#f4a261;"></span>
+        <span class="swatch" style="background:#f1faee;"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FAMILIES & WHATSAPP RSVP -->
+  <section id="rsvp">
+    <h2 class="script section-title">Our Families</h2>
+    <p style="font-size:0.85rem; letter-spacing:1.5px; color:var(--gold); margin-bottom:10px;">WITH THE BLESSINGS OF</p>
+    <p style="font-size:1.15rem; line-height:1.7;">
+      Apla &amp; Vijay Shah
+    </p>
+
+    <div class="monogram script">AM</div>
+    <p class="script" style="font-size:2rem; margin-bottom:20px;">Anamika &amp; Meet Mehta</p>
+
+    <a class="btn-whatsapp" href="https://wa.me/917043343247?text=Hi!%20I%20would%20love%20to%20RSVP%20for%20Anamika%20%26%20Meet%20Mehta's%20wedding%20on%2029th%20Jan%202027!" target="_blank" rel="noopener">
+      SEND ON WHATSAPP
+    </a>
+    <p style="font-size:0.8rem; opacity:0.75; margin-top:10px;">
+      This opens WhatsApp with your reply written out. Nothing is sent until you press send.
+    </p>
+  </section>
+
+  <script>
+    // 1. Tap to light the lamp
+    function lightLamp() {
+      const hero = document.getElementById('hero');
+      if (!hero.classList.contains('lit')) {
+        hero.classList.add('lit');
+        document.getElementById('tapHint').textContent = 'Scroll down ↓';
+      }
+    }
+
+    // 2. Scratch cards
+    document.querySelectorAll('.scratch-canvas').forEach((canvas) => {
+      const ctx = canvas.getContext('2d');
+      canvas.width = 98;
+      canvas.height = 112;
+
+      const grad = ctx.createLinearGradient(0, 0, 98, 112);
+      grad.addColorStop(0, '#f3d48c');
+      grad.addColorStop(0.5, '#d4a24c');
+      grad.addColorStop(1, '#f7e3b0');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 98, 112);
+
+      let drawing = false;
+      function scratch(e) {
+        if (!drawing) return;
+        const rect = canvas.getBoundingClientRect();
+        const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+        const y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(x, y, 16, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      canvas.addEventListener('mousedown', (e) => { drawing = true; scratch(e); });
+      canvas.addEventListener('mousemove', scratch);
+      window.addEventListener('mouseup', () => { drawing = false; });
+      canvas.addEventListener('touchstart', (e) => { drawing = true; scratch(e); });
+      canvas.addEventListener('touchmove', (e) => { e.preventDefault(); scratch(e); }, { passive: false });
+      window.addEventListener('touchend', () => { drawing = false; });
+    });
+
+    // 3. Countdown Timer (Set to Jan 29, 2027 at 1:15 PM IST)
+    const targetDate = new Date('2027-01-29T13:15:00+05:30').getTime();
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = Math.max(0, targetDate - now);
+      document.getElementById('days').textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById('hours').textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+      document.getElementById('mins').textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
+      document.getElementById('secs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
